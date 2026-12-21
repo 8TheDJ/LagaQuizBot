@@ -1,0 +1,6 @@
+sed -i 's/\*\*\*=/dsrv_laga_session=/' .env
+
+The *** cookie is obfuscated as the dsrv_laga_session
+
+python3 -c "from dotenv import dotenv_values; print([p.split('=')[0].strip() for p in dotenv_values('.env')['COOKIE_HEADER'].split(';')])"
+this is to be run on the cookie to find all its login headers.

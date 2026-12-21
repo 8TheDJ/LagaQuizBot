@@ -1,0 +1,18 @@
+[Unit]
+Description=Laga quiz bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust User and the paths to where you put the project on the Pi
+User=pi
+WorkingDirectory=/home/pi/quizbot
+ExecStart=/home/pi/quizbot/.venv/bin/python quizbot.py
+Restart=on-failure
+RestartSec=30
+# exit code 2 = login/session problem: don't restart in a loop, paste fresh cookies first
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target
