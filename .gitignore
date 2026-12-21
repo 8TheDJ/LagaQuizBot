@@ -1,0 +1,10 @@
+.env
+.idea
+.venv
+answers.db
+cookies.json
+answers.db-shm
+answers.db-wal
+*.db
+*.sqlite
+*.sqlite3
